@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="scr" cx="50%" cy="42%" r="80%">
+      <stop offset="0%" stop-color="#0a2a13"/>
+      <stop offset="65%" stop-color="#04130a"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <clipPath id="scrclip">
+      <rect x="6" y="6" width="52" height="52" rx="12"/>
+    </clipPath>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- bezel -->
+  <rect width="64" height="64" rx="13" fill="#1d1d21"/>
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="none" stroke="#333338" stroke-width="1.4"/>
+
+  <!-- screen -->
+  <rect x="6" y="6" width="52" height="52" rx="12" fill="url(#scr)"/>
+
+  <!-- glass highlight + vignette -->
+  <g clip-path="url(#scrclip)">
+    <ellipse cx="32" cy="12" rx="30" ry="10" fill="#ffffff" opacity="0.05"/>
+    <rect x="6" y="6" width="52" height="52" fill="none" stroke="#000" stroke-width="7" opacity="0.45"/>
+  </g>
+
+  <!-- weather glyph: sun behind cloud, phosphor green -->
+  <g clip-path="url(#scrclip)" filter="url(#glow)" stroke="#33ff66" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="26" cy="24" r="7"/>
+    <g stroke-width="2.6">
+      <line x1="26" y1="12.5" x2="26" y2="15.5"/>
+      <line x1="26" y1="32.5" x2="26" y2="35.5"/>
+      <line x1="14.5" y1="24" x2="17.5" y2="24"/>
+      <line x1="34.5" y1="24" x2="37.5" y2="24"/>
+      <line x1="17.9" y1="15.9" x2="20" y2="18"/>
+      <line x1="32" y1="30" x2="34.1" y2="32.1"/>
+      <line x1="34.1" y1="15.9" x2="32" y2="18"/>
+    </g>
+    <path d="M23 48 h21 a6.5 6.5 0 0 0 1.2-12.9 A10.5 10.5 0 0 0 24.6 32.6 A8 8 0 0 0 23 48 Z" fill="#04130a"/>
+  </g>
+
+  <!-- scanlines -->
+  <g clip-path="url(#scrclip)" stroke="#000" stroke-width="1.2" opacity="0.3">
+    <line x1="6" y1="10" x2="58" y2="10"/><line x1="6" y1="14" x2="58" y2="14"/>
+    <line x1="6" y1="18" x2="58" y2="18"/><line x1="6" y1="22" x2="58" y2="22"/>
+    <line x1="6" y1="26" x2="58" y2="26"/><line x1="6" y1="30" x2="58" y2="30"/>
+    <line x1="6" y1="34" x2="58" y2="34"/><line x1="6" y1="38" x2="58" y2="38"/>
+    <line x1="6" y1="42" x2="58" y2="42"/><line x1="6" y1="46" x2="58" y2="46"/>
+    <line x1="6" y1="50" x2="58" y2="50"/><line x1="6" y1="54" x2="58" y2="54"/>
+  </g>
+</svg>

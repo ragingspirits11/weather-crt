@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id=%22scr%22%20cx=%2250%25%22%20cy=%2242%25%22%20r=%2280%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%220%25%22%20stop-color=%22%230a2a13%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%2265%25%22%20stop-color=%22%2304130a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%22100%25%22%20stop-color=%22%23000000%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CclipPath%20id=%22scrclip%22%3E%0A%20%20%20%20%20%20%3Crect%20x=%226%22%20y=%226%22%20width=%2252%22%20height=%2252%22%20rx=%2212%22/%3E%0A%20%20%20%20%3C/clipPath%3E%0A%20%20%20%20%3Cfilter%20id=%22glow%22%20x=%22-40%25%22%20y=%22-40%25%22%20width=%22180%25%22%20height=%22180%25%22%3E%0A%20%20%20%20%20%20%3CfeGaussianBlur%20stdDeviation=%221.6%22%20result=%22b%22/%3E%0A%20%20%20%20%20%20%3CfeMerge%3E%0A%20%20%20%20%20%20%20%20%3CfeMergeNode%20in=%22b%22/%3E%0A%20%20%20%20%20%20%20%20%3CfeMergeNode%20in=%22SourceGraphic%22/%3E%0A%20%20%20%20%20%20%3C/feMerge%3E%0A%20%20%20%20%3C/filter%3E%0A%20%20%3C/defs%3E%0A%0A%20%20%3C!--%20bezel%20--%3E%0A%20%20%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2213%22%20fill=%22%231d1d21%22/%3E%0A%20%20%3Crect%20x=%221%22%20y=%221%22%20width=%2262%22%20height=%2262%22%20rx=%2212%22%20fill=%22none%22%20stroke=%22%23333338%22%20stroke-width=%221.4%22/%3E%0A%0A%20%20%3C!--%20screen%20--%3E%0A%20%20%3Crect%20x=%226%22%20y=%226%22%20width=%2252%22%20height=%2252%22%20rx=%2212%22%20fill=%22url(%23scr)%22/%3E%0A%0A%20%20%3C!--%20glass%20highlight%20%2B%20vignette%20--%3E%0A%20%20%3Cg%20clip-path=%22url(%23scrclip)%22%3E%0A%20%20%20%20%3Cellipse%20cx=%2232%22%20cy=%2212%22%20rx=%2230%22%20ry=%2210%22%20fill=%22%23ffffff%22%20opacity=%220.05%22/%3E%0A%20%20%20%20%3Crect%20x=%226%22%20y=%226%22%20width=%2252%22%20height=%2252%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%227%22%20opacity=%220.45%22/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C!--%20weather%20glyph:%20sun%20behind%20cloud,%20phosphor%20green%20--%3E%0A%20%20%3Cg%20clip-path=%22url(%23scrclip)%22%20filter=%22url(%23glow)%22%20stroke=%22%2333ff66%22%20stroke-width=%223%22%20fill=%22none%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%0A%20%20%20%20%3Ccircle%20cx=%2226%22%20cy=%2224%22%20r=%227%22/%3E%0A%20%20%20%20%3Cg%20stroke-width=%222.6%22%3E%0A%20%20%20%20%20%20%3Cline%20x1=%2226%22%20y1=%2212.5%22%20x2=%2226%22%20y2=%2215.5%22/%3E%0A%20%20%20%20%20%20%3Cline%20x1=%2226%22%20y1=%2232.5%22%20x2=%2226%22%20y2=%2235.5%22/%3E%0A%20%20%20%20%20%20%3Cline%20x1=%2214.5%22%20y1=%2224%22%20x2=%2217.5%22%20y2=%2224%22/%3E%0A%20%20%20%20%20%20%3Cline%20x1=%2234.5%22%20y1=%2224%22%20x2=%2237.5%22%20y2=%2224%22/%3E%0A%20%20%20%20%20%20%3Cline%20x1=%2217.9%22%20y1=%2215.9%22%20x2=%2220%22%20y2=%2218%22/%3E%0A%20%20%20%20%20%20%3Cline%20x1=%2232%22%20y1=%2230%22%20x2=%2234.1%22%20y2=%2232.1%22/%3E%0A%20%20%20%20%20%20%3Cline%20x1=%2234.1%22%20y1=%2215.9%22%20x2=%2232%22%20y2=%2218%22/%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cpath%20d=%22M23%2048%20h21%20a6.5%206.5%200%200%200%201.2-12.9%20A10.5%2010.5%200%200%200%2024.6%2032.6%20A8%208%200%200%200%2023%2048%20Z%22%20fill=%22%2304130a%22/%3E%0A%20%20%3C/g%3E%0A%0A%20%20%3C!--%20scanlines%20--%3E%0A%20%20%3Cg%20clip-path=%22url(%23scrclip)%22%20stroke=%22%23000%22%20stroke-width=%221.2%22%20opacity=%220.3%22%3E%0A%20%20%20%20%3Cline%20x1=%226%22%20y1=%2210%22%20x2=%2258%22%20y2=%2210%22/%3E%3Cline%20x1=%226%22%20y1=%2214%22%20x2=%2258%22%20y2=%2214%22/%3E%0A%20%20%20%20%3Cline%20x1=%226%22%20y1=%2218%22%20x2=%2258%22%20y2=%2218%22/%3E%3Cline%20x1=%226%22%20y1=%2222%22%20x2=%2258%22%20y2=%2222%22/%3E%0A%20%20%20%20%3Cline%20x1=%226%22%20y1=%2226%22%20x2=%2258%22%20y2=%2226%22/%3E%3Cline%20x1=%226%22%20y1=%2230%22%20x2=%2258%22%20y2=%2230%22/%3E%0A%20%20%20%20%3Cline%20x1=%226%22%20y1=%2234%22%20x2=%2258%22%20y2=%2234%22/%3E%3Cline%20x1=%226%22%20y1=%2238%22%20x2=%2258%22%20y2=%2238%22/%3E%0A%20%20%20%20%3Cline%20x1=%226%22%20y1=%2242%22%20x2=%2258%22%20y2=%2242%22/%3E%3Cline%20x1=%226%22%20y1=%2246%22%20x2=%2258%22%20y2=%2246%22/%3E%0A%20%20%20%20%3Cline%20x1=%226%22%20y1=%2250%22%20x2=%2258%22%20y2=%2250%22/%3E%3Cline%20x1=%226%22%20y1=%2254%22%20x2=%2258%22%20y2=%2254%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E">
+<title>CRT-WEATHER v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --phosphor: #33ff66;
+    --phosphor-dim: rgba(51, 255, 102, 0.35);
+    --phosphor-faint: rgba(51, 255, 102, 0.12);
+  }
+  [data-phosphor="amber"] {
+    --phosphor: #ffb000;
+    --phosphor-dim: rgba(255, 176, 0, 0.35);
+    --phosphor-faint: rgba(255, 176, 0, 0.12);
+  }
+  [data-phosphor="cyan"] {
+    --phosphor: #4de8ff;
+    --phosphor-dim: rgba(77, 232, 255, 0.35);
+    --phosphor-faint: rgba(77, 232, 255, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #050506;
+    overflow: hidden;
+    font-family: 'VT323', 'Share Tech Mono', monospace;
+    color: var(--phosphor);
+  }
+
+  /* ============ MONITOR BEZEL (full screen) ============ */
+  .monitor {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: linear-gradient(160deg, #2b2b2e 0%, #17171a 55%, #222225 100%);
+    border-radius: 18px;
+    padding: clamp(10px, 1.8vmin, 22px);
+    padding-bottom: clamp(18px, 2.8vmin, 32px);
+    box-shadow:
+      inset 0 2px 2px rgba(255,255,255,0.07),
+      inset 0 -3px 6px rgba(0,0,0,0.6);
+  }
+  .monitor::after { /* bezel brand, tucked in the bottom edge */
+    content: "● TERMINAL-9";
+    position: absolute;
+    bottom: clamp(2px, 0.7vmin, 8px);
+    right: 22px;
+    font-size: clamp(9px, 1.2vmin, 13px);
+    letter-spacing: 3px;
+    color: #55555c;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* ============ SCREEN ============ */
+  .screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* elliptical corners, like real tube glass */
+    border-radius: 4.5% / 6%;
+    background: #020604;
+    background: radial-gradient(ellipse at 50% 45%, #071509 0%, #020503 72%, #000 100%);
+    overflow: hidden;
+    box-shadow: inset 0 0 12vmin rgba(0,0,0,0.95);
+  }
+
+  /* scanlines (the electron raster stays straight) */
+  .screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0)    0px,
+      rgba(0,0,0,0)    2px,
+      rgba(0,0,0,0.26) 3px,
+      rgba(0,0,0,0.26) 4px
+    );
+  }
+  /* curved-glass shading: bright convex center, dark crescent rims */
+  .screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 11;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 32%, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0) 55%),
+      radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 88%, rgba(0,0,0,0.72) 100%);
+    box-shadow:
+      inset 0 0 4vmin 0.4vmin rgba(0,0,0,0.65),
+      inset 0 0.35vmin 1vmin rgba(255,255,255,0.06);
+  }
+  /* roaming refresh band */
+  .sweep {
+    position: absolute;
+    left: 0; right: 0;
+    height: 12vh;
+    z-index: 9;
+    pointer-events: none;
+    background: linear-gradient(to bottom,
+      rgba(255,255,255,0) 0%,
+      var(--phosphor-faint) 50%,
+      rgba(255,255,255,0) 100%);
+    opacity: 0.5;
+    animation: sweep 7s linear infinite;
+  }
+  @keyframes sweep {
+    0%   { top: -12vh; }
+    100% { top: 100%; }
+  }
+  /* brightness flicker (kept off the filtered layer so the bulge
+     doesn't re-rasterize every frame) */
+  .flicker {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+    background: #000;
+    animation: flicker 4s infinite;
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 0; }
+    3%  { opacity: 0.045; }
+    6%  { opacity: 0; }
+    54% { opacity: 0.02; }
+    57% { opacity: 0; }
+    83% { opacity: 0.035; }
+  }
+
+  /* ============ CONTENT (bulged by the SVG filter) ============ */
+  .content {
+    position: relative;
+    z-index: 5;
+    height: 100%;
+    padding: var(--pad-y) var(--pad-x) clamp(10px, 2vmin, 26px);
+    --pad-x: clamp(18px, 4.5vmin, 60px);
+    --pad-y: clamp(14px, 3.2vmin, 44px);
+    display: flex;
+    flex-direction: column;
+    text-shadow:
+      0 0 6px var(--phosphor-dim),
+      0 0 18px var(--phosphor-faint),
+      0.6px 0 rgba(255, 60, 60, 0.25),
+      -0.6px 0 rgba(60, 120, 255, 0.25);
+    overflow: hidden;
+  }
+
+  /* ============ EAS-STYLE ALERT BAR ============ */
+  .alert-bar {
+    display: flex;
+    align-items: stretch;
+    margin: calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x)) 1.2vmin;
+    background: #ffd800;
+    color: #000;
+    text-shadow: none;
+    font-size: clamp(14px, 2.2vmin, 26px);
+    letter-spacing: 1px;
+    border-bottom: 2px solid #000;
+    box-shadow: 0 0 24px rgba(255, 216, 0, 0.35);
+  }
+  .alert-label {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    background: #000;
+    color: #ffd800;
+    padding: 0.15em 0.7em;
+    font-family: 'Share Tech Mono', monospace;
+    white-space: nowrap;
+  }
+  .alert-bar.severe .alert-label {
+    animation: alertblink 1s steps(1) infinite;
+  }
+  @keyframes alertblink {
+    50% { background: #b30000; color: #fff; }
+  }
+  .alert-view {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .alert-track {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;          /* start fully off the right edge */
+    animation: ticker 30s linear infinite;
+    will-change: transform;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    font-size: clamp(15px, 2.4vmin, 28px);
+    letter-spacing: 2px;
+    border-bottom: 2px solid var(--phosphor-dim);
+    padding-bottom: 0.4em;
+  }
+
+  .location-row {
+    margin-top: 1.2vmin;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: clamp(14px, 2.2vmin, 26px);
+  }
+  .btn {
+    font-family: inherit;
+    font-size: 1em;
+    background: transparent;
+    color: var(--phosphor);
+    border: 1px solid var(--phosphor-dim);
+    padding: 0.05em 0.7em;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-shadow: inherit;
+  }
+  .btn:hover, .btn:focus { background: var(--phosphor-faint); outline: none; }
+  .btn.active {
+    background: var(--phosphor);
+    color: #020604;
+    text-shadow: none;
+    box-shadow: 0 0 14px var(--phosphor-dim);
+  }
+  #cityInput {
+    font-family: inherit;
+    font-size: 1em;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--phosphor-dim);
+    color: var(--phosphor);
+    width: 11em;
+    padding: 0.05em 0.2em;
+    text-shadow: inherit;
+    letter-spacing: 1px;
+  }
+  #cityInput:focus { outline: none; border-bottom-color: var(--phosphor); }
+  #cityInput::placeholder { color: var(--phosphor-dim); }
+  .hidden { display: none !important; }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 2.5vmin;
+    min-height: 0;
+  }
+
+  .icon-art {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(11px, 1.9vmin, 24px);
+    line-height: 1.15;
+    white-space: pre;
+    color: var(--phosphor);
+    flex-shrink: 0;
+    text-shadow: inherit;
+  }
+
+  .temp-block { flex: 1; min-width: 0; }
+  .temp {
+    font-size: clamp(88px, 24vmin, 300px);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  .temp small { font-size: 0.32em; vertical-align: super; letter-spacing: 1px; }
+  .desc {
+    font-size: clamp(20px, 3.8vmin, 46px);
+    margin-top: 0.15em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .feels {
+    font-size: clamp(14px, 2.3vmin, 27px);
+    color: var(--phosphor-dim);
+    margin-top: 0.2em;
+  }
+
+  /* ---- 7-day outlook (right side) ---- */
+  .forecast {
+    flex-shrink: 0;
+    width: clamp(230px, 33%, 430px);
+    font-size: clamp(12px, 2vmin, 23px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.32em;
+    align-self: center;
+  }
+  .fc-title {
+    color: var(--phosphor-dim);
+    border-bottom: 2px dashed var(--phosphor-dim);
+    padding-bottom: 0.25em;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .fc-row {
+    display: grid;
+    grid-template-columns: 3.4em 4.4em 1fr 5em 2.4em;
+    gap: 0.55em;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+  .fc-row.today .fc-day { color: var(--phosphor); }
+  .fc-day { color: var(--phosphor-dim); }
+  .fc-glyph { text-align: center; font-family: 'Share Tech Mono', monospace; letter-spacing: -1px; }
+  .fc-lo { opacity: 0.3; }
+  .fc-temp { text-align: right; }
+  .fc-temp .lo { color: var(--phosphor-dim); }
+  .fc-wind { text-align: right; color: var(--phosphor-dim); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 0.2em 3vmin;
+    font-size: clamp(14px, 2.3vmin, 27px);
+    border-top: 2px dashed var(--phosphor-dim);
+    padding-top: 0.5em;
+  }
+  .stats div { display: flex; justify-content: space-between; gap: 0.5em; }
+  .stats span:first-child { color: var(--phosphor-dim); }
+
+  footer {
+    margin-top: 0.5em;
+    font-size: clamp(12px, 1.9vmin, 22px);
+    color: var(--phosphor-dim);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  #status.error { color: #ff5555; text-shadow: 0 0 8px rgba(255,85,85,0.5); }
+
+  .cursor::after {
+    content: "█";
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  @media (max-width: 760px) {
+    .forecast { display: none; }
+  }
+  @media (max-width: 560px) {
+    .icon-art { display: none; }
+  }
+</style>
+</head>
+<body data-phosphor="green">
+  <div class="monitor">
+    <div class="screen">
+      <div class="sweep"></div>
+      <div class="content" id="content">
+        <div class="alert-bar hidden" id="alertBar">
+          <span class="alert-label" id="alertLabel">⚠ WEATHER ALERT</span>
+          <span class="alert-view"><span class="alert-track" id="alertTrack"></span></span>
+        </div>
+        <header>
+          <span>┌ CRT-WEATHER v1.0</span>
+          <span id="clock">--:--:--</span>
+        </header>
+
+        <div class="location-row">
+          <button class="btn active" id="btnAuto">◉ AUTO-GPS</button>
+          <button class="btn" id="btnCity">◎ BY CITY</button>
+          <input type="text" id="cityInput" class="hidden" placeholder="enter city ▸ [ENTER]" autocomplete="off" spellcheck="false">
+        </div>
+
+        <main>
+          <div class="icon-art" id="iconArt"></div>
+          <div class="temp-block">
+            <div class="temp" id="temp">--<small>°C</small></div>
+            <div class="desc cursor" id="desc">BOOTING</div>
+            <div class="feels" id="feels"></div>
+          </div>
+          <aside class="forecast hidden" id="forecast"></aside>
+        </main>
+
+        <div class="stats">
+          <div><span>WIND</span><span id="wind">--</span></div>
+          <div><span>HUMIDITY</span><span id="humidity">--</span></div>
+          <div><span>PRECIP</span><span id="precip">--</span></div>
+          <div><span>PRESSURE</span><span id="pressure">--</span></div>
+        </div>
+
+        <footer>
+          <span id="status" class="cursor">INITIALIZING…</span>
+          <span>[F1] PHOSPHOR &nbsp;·&nbsp; SRC: OPEN-METEO</span>
+        </footer>
+      </div>
+      <div class="flicker"></div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ---------- CRT glass bulge: SVG barrel-displacement filter ----------
+  (function installBulge() {
+    const W = 2048, H = 1024;            // map resolution: fine enough that
+                                         // stretched texels stay sub-pixel,
+                                         // so thin lines don't tear apart
+    const SCALE = 26;                    // max pull, in px
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    const im = ctx.createImageData(W, H);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const nx = (x / (W - 1)) * 2 - 1;   // -1..1 across the screen
+        const ny = (y / (H - 1)) * 2 - 1;
+        const r = Math.min(1, Math.hypot(nx, ny));
+        const a = Math.atan2(ny, nx);
+        // sample outward, harder toward the corners -> content bows outward
+        const d = 0.5 * Math.pow(r, 4); // in units of SCALE
+        const i = (y * W + x) * 4;
+        im.data[i]     = Math.round(255 * (0.5 + Math.cos(a) * d)); // R = dx
+        im.data[i + 1] = Math.round(255 * (0.5 + Math.sin(a) * d)); // G = dy
+        im.data[i + 2] = 0;
+        im.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(im, 0, 0);
+
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.position = "absolute";
+    const filter = document.createElementNS(NS, "filter");
+    filter.setAttribute("id", "crt-bulge");
+    filter.setAttribute("color-interpolation-filters", "sRGB");
+    filter.setAttribute("x", "-3%");
+    filter.setAttribute("y", "-3%");
+    filter.setAttribute("width", "106%");
+    filter.setAttribute("height", "106%");
+    const feImage = document.createElementNS(NS, "feImage");
+    feImage.setAttribute("href", cv.toDataURL());
+    feImage.setAttribute("preserveAspectRatio", "none");
+    feImage.setAttribute("result", "map");
+    const disp = document.createElementNS(NS, "feDisplacementMap");
+    disp.setAttribute("in", "SourceGraphic");
+    disp.setAttribute("in2", "map");
+    disp.setAttribute("scale", String(SCALE));
+    disp.setAttribute("xChannelSelector", "R");
+    disp.setAttribute("yChannelSelector", "G");
+    filter.append(feImage, disp);
+    svg.append(filter);
+    document.body.append(svg);
+    // apply only once the filter exists (a dangling url() would hide content)
+    document.getElementById("content").style.filter = "url(#crt-bulge)";
+  })();
+
+  // ---------- WMO weather code map: [text, ascii art] ----------
+  const WMO = {
+    0:  ["Clear sky",       ["      \\ | /      ", "     ( . . )     ", "      \\ | /      ", "                 ", "                 "]],
+    1:  ["Mainly clear",    ["      \\ | /  .   ", "     ( . . )     ", "      \\ | /      ", "                 ", "                 "]],
+    2:  ["Partly cloudy",   ["      \\ | /  __  ", "     ( . . ) /o\\ ", "      \\|/  (___) ", "                 ", "                 "]],
+    3:  ["Overcast",        ["                 ", "    .--------.   ", "  (___________)  ", "                 ", "                 "]],
+    45: ["Fog",             ["                 ", "  ===========    ", "  -----------    ", "  ===========    ", "  -----------    "]],
+    48: ["Rime fog",        ["  ===========    ", "  -----------    ", "  ===========    ", "  -----------    ", "                 "]],
+    51: ["Light drizzle",   ["   .-------.     ", " (_________)     ", "  | .  .  . |    ", "                 ", "                 "]],
+    53: ["Drizzle",         ["   .-------.     ", " (_________)     ", " | .  .  .  . |  ", "                 ", "                 "]],
+    55: ["Heavy drizzle",   ["   .-------.     ", " (_________)     ", " |. . . . . . |  ", " | . . . . . |   ", "                 "]],
+    56: ["Frz. drizzle",    ["   .-------.     ", " (_________)     ", "  | *  *  * |    ", "                 ", "                 "]],
+    57: ["Hvy frz drizzle", ["   .-------.     ", " (_________)     ", "  |** ** ** |    ", "  |  *  *   |    ", "                 "]],
+    61: ["Light rain",      ["   .-------.     ", " (_________)     ", "   \\ \\ \\ \\       ", "    \\ \\ \\        ", "                 "]],
+    63: ["Rain",            ["   .-------.     ", " (_________)     ", "   \\ \\ \\ \\ \\     ", "    \\ \\ \\ \\      ", "   \\ \\          "]],
+    65: ["Heavy rain",      ["  .---------.    ", " (___________)   ", "  \\\\ \\\\ \\\\ \\\\ \\\\   ", "   \\\\ \\\\ \\\\ \\\\    ", "  \\\\ \\\\ \\\\       "]],
+    66: ["Frz. rain",       ["   .-------.     ", " (_________)     ", "   * * * * *     ", "    * * *        ", "                 "]],
+    67: ["Hvy frz rain",    ["  .---------.    ", " (___________)   ", "  * * * * * * *  ", "   * * * * *     ", "                 "]],
+    71: ["Light snow",      ["   .-------.     ", " (_________)     ", "   *  *  *       ", "                 ", "                 "]],
+    73: ["Snow",            ["   .-------.     ", " (_________)     ", "  *  *  *  *     ", "   *  *  *       ", "                 "]],
+    75: ["Heavy snow",      ["  .---------.    ", " (___________)   ", " * * * * * * *   ", "  * * * * * *    ", " * * * * *       "]],
+    77: ["Snow grains",     ["   .-------.     ", " (_________)     ", "   . . . . .     ", "                 ", "                 "]],
+    80: ["Light showers",   ["     __   .--.   ", "  __/o\\ (    )   ", " /o\\  \\ \\ \\      ", "                 ", "                 "]],
+    81: ["Showers",         ["     __   .--.   ", "  __/o\\ (    )   ", " /o\\  \\ \\ \\ \\    ", "      \\ \\        ", "                 "]],
+    82: ["Violent showers", ["     __  .----.  ", "  __/o\\(      )  ", " /o\\  \\\\ \\\\ \\\\ \\\\  ", "      \\\\ \\\\ \\\\   ", "                 "]],
+    85: ["Snow showers",    ["     __   .--.   ", "  __/o\\ (    )   ", " /o\\  * * *      ", "                 ", "                 "]],
+    86: ["Hvy snow shower", ["     __  .---.   ", "  __/o\\(     )   ", " /o\\ * * * * *   ", "    * * * *      ", "                 "]],
+    95: ["Thunderstorm",    ["     __   ___    ", "  __/o\\ /   \\    ", " /o\\  \\_  /     ", "      / \\ .      ", "     /  / .      "]],
+    96: ["Storm + hail",    ["     __   ___    ", "  __/o\\ /   \\    ", " /o\\  \\_  /     ", "     /  / . *    ", "    *  .         "]],
+    99: ["Storm + hvy hail",["     __  .___    ", "  __/o\\ /   \\    ", " /o\\  \\_  /     ", "    / / . * *    ", "   * . * *       "]],
+  };
+
+  // ---------- elements ----------
+  const $ = id => document.getElementById(id);
+  const el = {
+    temp: $("temp"), desc: $("desc"), feels: $("feels"), icon: $("iconArt"),
+    wind: $("wind"), humidity: $("humidity"), precip: $("precip"), pressure: $("pressure"),
+    status: $("status"), clock: $("clock"),
+    btnAuto: $("btnAuto"), btnCity: $("btnCity"), cityInput: $("cityInput"),
+    alertBar: $("alertBar"), alertLabel: $("alertLabel"), alertTrack: $("alertTrack"),
+    forecast: $("forecast"),
+  };
+
+  const setStatus = (msg, err = false) => {
+    el.status.textContent = msg;
+    el.status.classList.toggle("error", err);
+  };
+
+  // ---------- clock ----------
+  setInterval(() => {
+    el.clock.textContent = new Date().toLocaleTimeString("en-GB");
+  }, 1000);
+
+  // ---------- phosphor cycle (F1) ----------
+  const PHOSPHORS = ["green", "amber", "cyan"];
+  let pIdx = Math.max(0, PHOSPHORS.indexOf(localStorage.getItem("crtWxPhosphor") || "green"));
+  document.body.dataset.phosphor = PHOSPHORS[pIdx];
+  addEventListener("keydown", e => {
+    if (e.key === "F1") {
+      e.preventDefault();
+      pIdx = (pIdx + 1) % PHOSPHORS.length;
+      document.body.dataset.phosphor = PHOSPHORS[pIdx];
+      localStorage.setItem("crtWxPhosphor", PHOSPHORS[pIdx]);
+    }
+  });
+
+  // ---------- rendering ----------
+  const DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+  const dirName = deg => DIRS[Math.round(deg / 22.5) % 16];
+
+  function renderWeather(data, placeLabel) {
+    const c = data.current;
+    const u = data.current_units;
+    const [desc, art] = WMO[c.weather_code] || ["Unknown", ["     ?     ", "    ???    ", "     ?     ", "           ", "           "]];
+
+    el.temp.innerHTML = `${Math.round(c.temperature_2m)}<small>${u.temperature_2m}</small>`;
+    el.desc.textContent = desc;
+    el.feels.textContent = `FEELS LIKE ${Math.round(c.apparent_temperature)}${u.temperature_2m} · ${c.is_day ? "DAY" : "NIGHT"} · ${placeLabel}`;
+    el.icon.textContent = art.join("\n");
+    el.wind.textContent = `${Math.round(c.wind_speed_10m)} ${u.wind_speed_10m} ${dirName(c.wind_direction_10m)}`;
+    el.humidity.textContent = `${c.relative_humidity_2m}${u.relative_humidity_2m}`;
+    el.precip.textContent = `${c.precipitation} ${u.precipitation}`;
+    el.pressure.textContent = `${Math.round(c.surface_pressure)} ${u.surface_pressure}`;
+  }
+
+  // compact one-line glyphs for the forecast panel
+  const GLYPH = {
+    0: "\\|/",  1: "\\|/.", 2: "\\|/_", 3: "_o_",
+    45: "= =", 48: "= =",
+    51: "_o.", 53: "_o.", 55: "_o/",
+    56: "_o*", 57: "_o*",
+    61: ".\\", 63: ".\\\\", 65: ".\\\\\\",
+    66: "_o*", 67: "_o*",
+    71: ".*", 73: ".*.", 75: ".*.*", 77: ".:.",
+    80: ".\\", 81: ".\\\\", 82: ".\\\\\\",
+    85: ".*", 86: ".*.",
+    95: "!\\", 96: "!\\*", 99: "!\\**",
+  };
+
+  function renderForecast(data) {
+    const d = data.daily;
+    if (!d || !d.time || !d.time.length) { el.forecast.classList.add("hidden"); return; }
+    const cells = 10;
+    const wMin = Math.min(...d.temperature_2m_min);
+    const wMax = Math.max(...d.temperature_2m_max);
+    const span = Math.max(1, wMax - wMin);
+    let html = `<div class="fc-title"><span>7-DAY OUTLOOK</span><span>°C · KM/H</span></div>`;
+    for (let i = 0; i < d.time.length; i++) {
+      const tmin = d.temperature_2m_min[i], tmax = d.temperature_2m_max[i];
+      const s = Math.max(0, Math.round(((tmin - wMin) / span) * cells));
+      const e = Math.min(cells, Math.max(s + 1, Math.round(((tmax - wMin) / span) * cells)));
+      const bar = `<span class="fc-lo">${"░".repeat(s)}</span>`
+                + `${"█".repeat(e - s)}`
+                + `<span class="fc-lo">${"░".repeat(cells - (e - s) - s)}</span>`;
+      const day = i === 0 ? "TODAY"
+        : new Date(d.time[i] + "T00:00:00").toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
+      html += `<div class="fc-row${i === 0 ? " today" : ""}">`
+            +   `<span class="fc-day">${day}</span>`
+            +   `<span class="fc-glyph">${GLYPH[d.weather_code[i]] || "?"}</span>`
+            +   `<span class="fc-bar">${bar}</span>`
+            +   `<span class="fc-temp">${Math.round(tmax)}° <span class="lo">${Math.round(tmin)}°</span></span>`
+            +   `<span class="fc-wind">${Math.round(d.wind_speed_10m_max[i])}</span>`
+            + `</div>`;
+    }
+    el.forecast.innerHTML = html;
+    el.forecast.classList.remove("hidden");
+  }
+
+  function clearWeather() {
+    lockedStatusText = "";
+    el.alertBar.classList.add("hidden");
+    el.alertTrack.textContent = "";
+    el.forecast.classList.add("hidden");
+    el.forecast.innerHTML = "";
+    el.temp.innerHTML = "--<small>°C</small>";
+    el.feels.textContent = "";
+    el.icon.textContent = "";
+    for (const k of ["wind","humidity","precip","pressure"]) el[k].textContent = "--";
+  }
+
+  // ---------- alerts (NWS — the feed behind traditional TV alerts) ----------
+  let currentPlace = null; // { lat, lon, label }
+
+  const SEV_RANK = { extreme: 0, severe: 1, moderate: 2, minor: 3, monitor: 4, unknown: 5 };
+
+  function fmtUntil(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return "";
+    return "UNTIL " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase()
+      + " " + d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function renderAlerts(alerts) {
+    if (!alerts.length) {
+      alertSummary = "NO ACTIVE ALERTS";
+      el.alertBar.classList.add("hidden");
+      el.alertTrack.textContent = "";
+      return "NO ACTIVE ALERTS";
+    }
+    const sorted = [...alerts].sort((a, b) =>
+      (SEV_RANK[a.severity] ?? 5) - (SEV_RANK[b.severity] ?? 5));
+    const parts = sorted.map(a => {
+      const sev = a.severity && a.severity !== "unknown" ? ` [${a.severity.toUpperCase()}]` : "";
+      const body = (a.headline || a.description || "").replace(/\s+/g, " ").trim();
+      return `⚠ ${a.event.toUpperCase()}${sev} — ${body.slice(0, 180)}${body.length > 180 ? "…" : ""} ${fmtUntil(a.expires)}`.trim();
+    });
+    el.alertTrack.textContent = parts.join("      +++      ");
+    el.alertBar.classList.remove("hidden");
+    el.alertBar.classList.toggle("severe", sorted.some(a => ["extreme", "severe"].includes(a.severity)));
+    el.alertLabel.textContent = sorted.length > 1
+      ? `⚠ ${sorted.length} WEATHER ALERTS`
+      : "⚠ WEATHER ALERT";
+    // TV crawl speed: longer text scrolls longer, clamped to sane bounds
+    const secs = Math.min(90, Math.max(12, el.alertTrack.textContent.length * 0.08));
+    el.alertTrack.style.animationDuration = secs + "s";
+    alertSummary = `${sorted.length} ACTIVE ALERT${sorted.length > 1 ? "S" : ""}`;
+    return alertSummary;
+  }
+
+  async function fetchAlerts(lat, lon) {
+    try {
+      const res = await fetch(
+        `https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`,
+        { headers: { Accept: "application/geo+json" } }
+      );
+      if (res.status === 404) return renderAlerts([]); // point outside NWS coverage
+      if (!res.ok) throw new Error("alerts API " + res.status);
+      const data = await res.json();
+      const alerts = (data.features || []).map(f => f.properties).filter(p => p && p.event);
+      return renderAlerts(alerts);
+    } catch (err) {
+      renderAlerts([]);
+      return "ALERTS UNAVAILABLE";
+    } finally {
+      if (lockedStatusText) setLockedStatus();
+    }
+  }
+
+  function refreshAlerts() {
+    if (currentPlace) fetchAlerts(currentPlace.lat, currentPlace.lon);
+  }
+  // keep alerts (and weather) fresh like a live feed
+  setInterval(refreshAlerts, 10 * 60 * 1000);
+
+  // ---------- status line coordination ----------
+  let lockedStatusText = "";
+  let alertSummary = "";
+  function setLockedStatus() {
+    setStatus(lockedStatusText + (alertSummary ? " · " + alertSummary : ""));
+  }
+
+  // ---------- fetching ----------
+  async function fetchWeather(lat, lon, placeLabel) {
+    setStatus(`FETCHING ▸ ${placeLabel} …`);
+    currentPlace = { lat, lon, label: placeLabel };
+    refreshAlerts(); // fire-and-forget; its result lands in the status line
+    const url = "https://api.open-meteo.com/v1/forecast"
+      + `?latitude=${lat}&longitude=${lon}`
+      + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure"
+      + "&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max&forecast_days=7"
+      + "&timezone=auto";
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("weather API error " + res.status);
+    const data = await res.json();
+    renderWeather(data, placeLabel);
+    renderForecast(data);
+    lockedStatusText = `LOCKED ▸ ${data.timezone.replace(/_/g, " ")} · ${data.current.time.replace("T", " ")} LOCAL`;
+    setLockedStatus(); // alerts summary appended when fetchAlerts lands
+  }
+
+  async function searchCity(name) {
+    setStatus(`SEARCHING ▸ "${name.toUpperCase()}" …`);
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=en&format=json`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("geocoding API error " + res.status);
+    const data = await res.json();
+    if (!data.results || !data.results.length) throw new Error(`NO MATCH FOR "${name.toUpperCase()}"`);
+    const r = data.results[0];
+    const region = [r.admin1, r.country].filter(Boolean).join(", ");
+    return { lat: r.latitude, lon: r.longitude, label: `${r.name}${region ? " · " + region : ""}` };
+  }
+
+  // ---------- location modes ----------
+  let mode = localStorage.getItem("crtWxMode") || "auto";
+  let lastCity = localStorage.getItem("crtWxCity") || "";
+
+  function setModeUI() {
+    el.btnAuto.classList.toggle("active", mode === "auto");
+    el.btnCity.classList.toggle("active", mode === "city");
+    el.cityInput.classList.toggle("hidden", mode !== "city");
+  }
+
+  function runAuto() {
+    if (!navigator.geolocation) {
+      clearWeather();
+      setStatus("GEOLOCATION UNSUPPORTED — USE BY CITY", true);
+      return;
+    }
+    setStatus("ACQUIRING SATELLITE FIX …");
+    navigator.geolocation.getCurrentPosition(
+      pos => fetchWeather(pos.coords.latitude, pos.coords.longitude, "CURRENT POSITION")
+             .catch(err => { clearWeather(); setStatus("ERR ▸ " + err.message.toUpperCase(), true); }),
+      err => {
+        clearWeather();
+        const msg = err.code === 1
+          ? "GEO DENIED — SWITCH TO BY CITY"
+          : "NO GPS FIX — SWITCH TO BY CITY";
+        setStatus("ERR ▸ " + msg, true);
+      },
+      { timeout: 10000, maximumAge: 600000 }
+    );
+  }
+
+  async function runCity(name) {
+    try {
+      const { lat, lon, label } = await searchCity(name);
+      localStorage.setItem("crtWxCity", name);
+      await fetchWeather(lat, lon, label.toUpperCase());
+    } catch (err) {
+      clearWeather();
+      setStatus("ERR ▸ " + err.message.toUpperCase(), true);
+    }
+  }
+
+  el.btnAuto.addEventListener("click", () => {
+    mode = "auto"; localStorage.setItem("crtWxMode", mode);
+    setModeUI(); runAuto();
+  });
+  el.btnCity.addEventListener("click", () => {
+    mode = "city"; localStorage.setItem("crtWxMode", mode);
+    setModeUI(); el.cityInput.focus();
+    if (lastCity) setStatus("TYPE A CITY ▸ [ENTER]");
+    else clearWeather();
+  });
+  el.cityInput.addEventListener("keydown", e => {
+    if (e.key === "Enter" && el.cityInput.value.trim()) runCity(el.cityInput.value.trim());
+  });
+
+  // ---------- boot ----------
+  (async () => {
+    const bootLines = ["CRT-WEATHER BIOS v1.0", "MEMORY CHECK … 640K OK", "PHOSPHOR WARMUP … OK", "LOADING WEATHER MODULE"];
+    for (const line of bootLines) {
+      setStatus(line);
+      await new Promise(r => setTimeout(r, 260));
+    }
+    setModeUI();
+    const urlCity = new URLSearchParams(location.search).get("city");
+    if (urlCity) {
+      mode = "city"; localStorage.setItem("crtWxMode", mode); setModeUI();
+      el.cityInput.value = urlCity;
+      await runCity(urlCity);
+    } else if (mode === "city" && lastCity) {
+      el.cityInput.value = lastCity;
+      await runCity(lastCity);
+    } else {
+      mode = "auto"; setModeUI(); runAuto();
+    }
+  })();
+})();
+</script>
+</body>
+</html>
