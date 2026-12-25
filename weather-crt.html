@@ -160,10 +160,15 @@
   }
 
   /* ============ EAS-STYLE ALERT BAR ============ */
+  /* lives OUTSIDE the bulge-filtered content layer on purpose: the glass
+     effect drags text at the very top edge upward (~13px), which clipped
+     the crawl on small displays */
   .alert-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 8;
     display: flex;
     align-items: stretch;
-    margin: calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x)) 1.2vmin;
     background: #ffd800;
     color: #000;
     text-shadow: none;
@@ -367,11 +372,11 @@
   <div class="monitor">
     <div class="screen">
       <div class="sweep"></div>
+      <div class="alert-bar hidden" id="alertBar">
+        <span class="alert-label" id="alertLabel">⚠ WEATHER ALERT</span>
+        <span class="alert-view"><span class="alert-track" id="alertTrack"></span></span>
+      </div>
       <div class="content" id="content">
-        <div class="alert-bar hidden" id="alertBar">
-          <span class="alert-label" id="alertLabel">⚠ WEATHER ALERT</span>
-          <span class="alert-view"><span class="alert-track" id="alertTrack"></span></span>
-        </div>
         <header>
           <span>┌ CRT-WEATHER v1.0</span>
           <span id="clock">--:--:--</span>
@@ -511,6 +516,7 @@
     btnAuto: $("btnAuto"), btnCity: $("btnCity"), cityInput: $("cityInput"),
     alertBar: $("alertBar"), alertLabel: $("alertLabel"), alertTrack: $("alertTrack"),
     forecast: $("forecast"),
+    content: $("content"),
   };
 
   const setStatus = (msg, err = false) => {
@@ -602,6 +608,7 @@
     lockedStatusText = "";
     el.alertBar.classList.add("hidden");
     el.alertTrack.textContent = "";
+    syncAlertLayout();
     el.forecast.classList.add("hidden");
     el.forecast.innerHTML = "";
     el.temp.innerHTML = "--<small>°C</small>";
@@ -628,6 +635,7 @@
       alertSummary = "NO ACTIVE ALERTS";
       el.alertBar.classList.add("hidden");
       el.alertTrack.textContent = "";
+      syncAlertLayout();
       return "NO ACTIVE ALERTS";
     }
     const sorted = [...alerts].sort((a, b) =>
@@ -646,9 +654,20 @@
     // TV crawl speed: longer text scrolls longer, clamped to sane bounds
     const secs = Math.min(90, Math.max(12, el.alertTrack.textContent.length * 0.08));
     el.alertTrack.style.animationDuration = secs + "s";
+    syncAlertLayout();
     alertSummary = `${sorted.length} ACTIVE ALERT${sorted.length > 1 ? "S" : ""}`;
     return alertSummary;
   }
+
+  // the alert bar is unfiltered and absolutely positioned at the screen top;
+  // push the content's top padding down by its height so nothing slides under it
+  function syncAlertLayout() {
+    const shown = !el.alertBar.classList.contains("hidden");
+    el.content.style.paddingTop = shown
+      ? `calc(${el.alertBar.offsetHeight}px + 1.5vmin)`
+      : "";
+  }
+  addEventListener("resize", syncAlertLayout);
 
   async function fetchAlerts(lat, lon) {
     try {
